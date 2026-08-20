@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Convert SVG to PNG Free — Instant Download | Free SVG Converter</title>
+  <meta name="description" content="Convert SVG to PNG instantly with optional 2x/3x/4x scale and transparent background. Free, no signup, no ads." />
+  <link rel="canonical" href="https://freesvgconverter.com/svg-to-png" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "SVG to PNG Converter",
+    "description": "Convert SVG to PNG with optional scale and transparent background. Free and instant.",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0f1117; --surface: #1a1d27; --border: #2a2d3a;
+      --accent: #6366f1; --accent-hover: #818cf8; --text: #e2e8f0;
+      --text-muted: #94a3b8; --green: #22c55e; --radius: 12px;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+    .container { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+    header { padding: 24px 0; border-bottom: 1px solid var(--border); }
+    nav { display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 18px; font-weight: 700; color: var(--text); text-decoration: none; display: flex; align-items: center; gap: 8px; }
+    .logo svg { width: 28px; height: 28px; }
+    .nav-links { display: flex; gap: 24px; font-size: 14px; }
+    .nav-links a { color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a.active { color: var(--accent); }
+
+    .hero { text-align: center; padding: 60px 0 32px; }
+    .hero h1 { font-size: 36px; font-weight: 800; margin-bottom: 12px; letter-spacing: -0.5px; }
+    .hero h1 span { color: var(--accent); }
+    .hero p { font-size: 16px; color: var(--text-muted); }
+
+    .converter-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; margin-bottom: 40px; }
+    .drop-zone { border: 2px dashed var(--border); border-radius: var(--radius); padding: 48px 24px; text-align: center; cursor: pointer; transition: all 0.2s; position: relative; }
+    .drop-zone:hover, .drop-zone.dragover { border-color: var(--accent); background: rgba(99,102,241,0.05); }
+    .drop-zone input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+    .drop-zone-icon { font-size: 40px; margin-bottom: 12px; }
+    .drop-zone p { color: var(--text-muted); font-size: 15px; }
+    .drop-zone p strong { color: var(--text); }
+    .drop-zone .hint { font-size: 12px; color: var(--text-muted); margin-top: 8px; }
+
+    .preview-area { margin-top: 20px; display: none; }
+    .preview-area.visible { display: flex; gap: 16px; align-items: center; }
+    .preview-thumb { width: 80px; height: 80px; border-radius: 8px; object-fit: contain; background: #fff; border: 1px solid var(--border); }
+    .preview-info { flex: 1; }
+    .preview-info .filename { font-weight: 500; font-size: 14px; word-break: break-all; }
+    .preview-info .filesize { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+    .clear-btn { background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 12px; padding: 4px 8px; border-radius: 4px; }
+    .clear-btn:hover { color: var(--text); background: var(--border); }
+
+    .options { margin-top: 20px; }
+    .option-row { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; }
+    .option-group { display: flex; flex-direction: column; gap: 4px; }
+    .option-group label { font-size: 12px; color: var(--text-muted); }
+    .option-group select { background: var(--bg); border: 1px solid var(--border); color: var(--text); border-radius: 8px; padding: 8px 12px; font-size: 14px; outline: none; }
+    .option-group select:focus { border-color: var(--accent); }
+    .checkbox-group { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+    .checkbox-group input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--accent); }
+    .checkbox-group label { font-size: 13px; color: var(--text-muted); cursor: pointer; }
+
+    .convert-btn { width: 100%; margin-top: 20px; padding: 14px; border-radius: var(--radius); background: var(--accent); color: #fff; border: none; font-size: 16px; font-weight: 600; cursor: pointer; transition: background 0.2s; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .convert-btn:hover:not(:disabled) { background: var(--accent-hover); }
+    .convert-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .convert-btn.loading::after { content: ''; width: 16px; height: 16px; border: 2px solid #fff; border-top-color: transparent; border-radius: 50%; animation: spin 0.8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .result-area { margin-top: 20px; display: none; text-align: center; }
+    .result-area.visible { display: block; }
+    .result-area .success-icon { font-size: 40px; margin-bottom: 12px; }
+    .result-area .output-info { font-size: 14px; color: var(--text-muted); margin-bottom: 16px; }
+    .download-btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; background: var(--green); color: #fff; border-radius: var(--radius); font-size: 15px; font-weight: 600; text-decoration: none; transition: opacity 0.2s; cursor: pointer; border: none; }
+    .download-btn:hover { opacity: 0.9; }
+
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 48px; }
+    .feature { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; text-align: center; }
+    .feature-icon { font-size: 24px; margin-bottom: 8px; }
+    .feature h3 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+    .feature p { font-size: 12px; color: var(--text-muted); }
+
+    footer { border-top: 1px solid var(--border); padding: 32px 0; text-align: center; font-size: 13px; color: var(--text-muted); }
+    footer a { color: var(--text-muted); text-decoration: none; }
+    footer a:hover { color: var(--text); }
+    footer .footer-links { display: flex; gap: 20px; justify-content: center; margin-bottom: 12px; }
+    @media (max-width: 600px) { .hero h1 { font-size: 26px; } .features { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <a href="/" class="logo">
+          <svg viewBox="0 0 28 28" fill="none"><rect width="28" height="28" rx="6" fill="#6366f1"/><path d="M8 14 L14 8 L20 14 L14 20 Z" fill="white" opacity="0.9"/><circle cx="14" cy="14" r="3" fill="#6366f1"/></svg>
+          Free SVG Converter
+        </a>
+        <div class="nav-links">
+          <a href="/svg-to-png" class="active">SVG to PNG</a>
+          <a href="/about">About</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="hero">
+        <h1>Convert SVG to <span>PNG</span> Free</h1>
+        <p>Preserve transparency, choose scale (1x–4x), download instantly. No signup, no ads.</p>
+      </section>
+
+      <section class="converter-card">
+        <div class="drop-zone" id="dropzone">
+          <input type="file" accept=".svg" id="file-input" />
+          <div class="drop-zone-icon">📄</div>
+          <p><strong>Drop your SVG file here</strong> or click to browse</p>
+          <p class="hint">.svg files only · Max size: 10MB</p>
+        </div>
+
+        <div class="preview-area" id="preview">
+          <img class="preview-thumb" id="thumb" />
+          <div class="preview-info">
+            <div class="filename" id="filename"></div>
+            <div class="filesize" id="filesize"></div>
+          </div>
+          <button class="clear-btn" id="clear">✕ Remove</button>
+        </div>
+
+        <div class="options">
+          <div class="option-row">
+            <div class="option-group">
+              <label for="output-scale">Scale</label>
+              <select id="output-scale">
+                <option value="1">1x</option>
+                <option value="2">2x</option>
+                <option value="3">3x</option>
+                <option value="4">4x</option>
+              </select>
+            </div>
+            <div class="option-group">
+              <label for="output-format">Format</label>
+              <select id="output-format">
+                <option value="png">PNG</option>
+                <option value="jpeg">JPG</option>
+                <option value="webp">WebP</option>
+              </select>
+            </div>
+          </div>
+          <div class="checkbox-group">
+            <input type="checkbox" id="transparent-bg" />
+            <label for="transparent-bg">Transparent background (PNG/WebP only)</label>
+          </div>
+        </div>
+
+        <button class="convert-btn" id="convert-btn" disabled>Convert & Download</button>
+
+        <div class="result-area" id="result">
+          <div class="success-icon">✅</div>
+          <p class="output-info" id="output-info"></p>
+          <a class="download-btn" id="download-btn" download>⬇ Download File</a>
+        </div>
+      </section>
+
+      <section class="features">
+        <div class="feature"><div class="feature-icon">⚡</div><h3>Instant</h3><p>Convert in seconds</p></div>
+        <div class="feature"><div class="feature-icon">🔒</div><h3>Private</h3><p>Processed in your browser</p></div>
+        <div class="feature"><div class="feature-icon">💚</div><h3>Free Forever</h3><p>No ads, no signup</p></div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/about#privacy">Privacy</a>
+        <a href="/about#terms">Terms</a>
+      </div>
+      <p>© 2026 Free SVG Converter. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    const dropzone = document.getElementById('dropzone');
+    const fileInput = document.getElementById('file-input');
+    const preview = document.getElementById('preview');
+    const thumb = document.getElementById('thumb');
+    const filename = document.getElementById('filename');
+    const filesize = document.getElementById('filesize');
+    const clear = document.getElementById('clear');
+    const convertBtn = document.getElementById('convert-btn');
+    const result = document.getElementById('result');
+    const outputScale = document.getElementById('output-scale');
+    const outputFormat = document.getElementById('output-format');
+    const transparentBg = document.getElementById('transparent-bg');
+    const downloadBtn = document.getElementById('download-btn');
+    const outputInfo = document.getElementById('output-info');
+
+    let svgDataUrl = null;
+    let svgFileName = null;
+
+    function handleFile(file) {
+      if (!file || !file.name.endsWith('.svg')) return;
+      svgFileName = file.name;
+      const reader = new FileReader();
+      reader.onload = e => {
+        svgDataUrl = e.target.result;
+        thumb.src = svgDataUrl;
+        filename.textContent = file.name;
+        filesize.textContent = formatBytes(file.size);
+        preview.classList.add('visible');
+        convertBtn.disabled = false;
+        result.classList.remove('visible');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    ['dragenter','dragover'].forEach(evt => dropzone.addEventListener(evt, e => { e.preventDefault(); dropzone.classList.add('dragover'); }));
+    ['dragleave','drop'].forEach(evt => dropzone.addEventListener(evt, e => { e.preventDefault(); dropzone.classList.remove('dragover'); }));
+    dropzone.addEventListener('drop', e => { if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]); });
+    fileInput.addEventListener('change', e => { if (e.target.files.length) handleFile(e.target.files[0]); });
+    clear.addEventListener('click', () => {
+      svgDataUrl = null;
+      preview.classList.remove('visible');
+      convertBtn.disabled = true;
+      result.classList.remove('visible');
+      fileInput.value = '';
+    });
+
+    convertBtn.addEventListener('click', async () => {
+      if (!svgDataUrl) return;
+      convertBtn.classList.add('loading');
+      convertBtn.textContent = 'Converting...';
+      await new Promise(r => setTimeout(r, 100));
+
+      try {
+        const scale = parseInt(outputScale.value);
+        const format = outputFormat.value;
+        const transparent = transparentBg.checked && format !== 'jpeg';
+
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          canvas.width = img.naturalWidth * scale;
+          canvas.height = img.naturalHeight * scale;
+          const ctx = canvas.getContext('2d');
+          if (!transparent) { ctx.fillStyle = 'white'; ctx.fillRect(0, 0, canvas.width, canvas.height); }
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+          const mimeType = format === 'jpeg' ? 'image/jpeg' : `image/${format}`;
+          canvas.toBlob(blob => {
+            if (!blob) { alert('Conversion failed. Please try again.'); resetBtn(); return; }
+            const url = URL.createObjectURL(blob);
+            const baseName = svgFileName.replace(/\.svg$/i, '');
+            downloadBtn.href = url;
+            downloadBtn.download = `${baseName}.${format === 'jpeg' ? 'jpg' : format}`;
+            outputInfo.textContent = `${canvas.width} × ${canvas.height} · ${format.toUpperCase()} · ${formatBytes(blob.size)}`;
+            result.classList.add('visible');
+            resetBtn();
+          }, mimeType, 0.95);
+        };
+        img.onerror = () => { alert('Failed to load SVG. Please try another file.'); resetBtn(); };
+        img.src = svgDataUrl;
+      } catch (err) {
+        alert('Error: ' + err.message);
+        resetBtn();
+      }
+    });
+
+    function resetBtn() {
+      convertBtn.classList.remove('loading');
+      convertBtn.textContent = 'Convert & Download';
+    }
+
+    function formatBytes(bytes) {
+      if (bytes < 1024) return bytes + ' B';
+      if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
+      return (bytes / 1048576).toFixed(1) + ' MB';
+    }
+  </script>
+</body>
+</html>

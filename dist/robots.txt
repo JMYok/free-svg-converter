@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://freesvgconverter.com/sitemap.xml

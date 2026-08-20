@@ -1,0 +1,13 @@
+{
+  "name": "free-svg-converter",
+  "version": "1.0.0",
+  "description": "Free SVG Converter - Convert SVG to PNG, JPG, WebP instantly. No signup, no ads.",
+  "scripts": {
+    "dev": "wrangler pages dev dist",
+    "deploy": "wrangler pages deploy dist",
+    "build": "echo 'Static site - no build step needed'"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

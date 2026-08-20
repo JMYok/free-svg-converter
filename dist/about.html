@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Free SVG Converter</title>
+  <meta name="description" content="Free SVG Converter is a privacy-first, no-signup tool for converting SVG to PNG, JPG, WebP and more." />
+  <link rel="canonical" href="https://freesvgconverter.com/about" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <style>
+    :root { --bg: #0f1117; --surface: #1a1d27; --border: #2a2d3a; --accent: #6366f1; --text: #e2e8f0; --text-muted: #94a3b8; --radius: 12px; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; line-height: 1.6; }
+    .container { max-width: 680px; margin: 0 auto; padding: 0 20px; }
+    header { padding: 24px 0; border-bottom: 1px solid var(--border); }
+    nav { display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 18px; font-weight: 700; color: var(--text); text-decoration: none; display: flex; align-items: center; gap: 8px; }
+    .logo svg { width: 28px; height: 28px; }
+    .nav-links { display: flex; gap: 24px; font-size: 14px; }
+    .nav-links a { color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+
+    main { padding: 48px 0; }
+    h1 { font-size: 32px; font-weight: 800; margin-bottom: 24px; }
+    h2 { font-size: 20px; font-weight: 700; margin: 32px 0 12px; color: var(--text); }
+    p { color: var(--text-muted); margin-bottom: 16px; font-size: 15px; }
+    ul { color: var(--text-muted); margin-bottom: 16px; padding-left: 20px; font-size: 15px; }
+    li { margin-bottom: 6px; }
+
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; margin-bottom: 24px; }
+    .card h3 { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+    .card p { margin-bottom: 0; }
+
+    footer { border-top: 1px solid var(--border); padding: 32px 0; text-align: center; font-size: 13px; color: var(--text-muted); }
+    footer a { color: var(--text-muted); text-decoration: none; }
+    footer a:hover { color: var(--text); }
+    footer .footer-links { display: flex; gap: 20px; justify-content: center; margin-bottom: 12px; }
+
+    @media (max-width: 600px) { h1 { font-size: 24px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <a href="/" class="logo">
+          <svg viewBox="0 0 28 28" fill="none"><rect width="28" height="28" rx="6" fill="#6366f1"/><path d="M8 14 L14 8 L20 14 L14 20 Z" fill="white" opacity="0.9"/><circle cx="14" cy="14" r="3" fill="#6366f1"/></svg>
+          Free SVG Converter
+        </a>
+        <div class="nav-links">
+          <a href="/">Home</a>
+          <a href="/about">About</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <h1>About Free SVG Converter</h1>
+
+      <div class="card">
+        <h3>What is this?</h3>
+        <p>Free SVG Converter is a no-signup, no-ads tool for converting SVG files to PNG, JPG, and WebP formats — and vice versa. Built for designers, developers, and content creators who need a fast, reliable way to convert between vector and raster image formats.</p>
+      </div>
+
+      <div class="card">
+        <h3>Why did you build it?</h3>
+        <p>Most online converters are slow, full of ads, require signup, or are buried inside generic "convert everything" platforms. We wanted something fast, focused, and honest — a tool that just works.</p>
+      </div>
+
+      <h2>How It Works</h2>
+      <ul>
+        <li><strong>SVG to PNG/JPG/WebP:</strong> Processed entirely in your browser using JavaScript. Your files never leave your device.</li>
+        <li><strong>PNG/JPG to SVG:</strong> Uses a free third-party vectorization API. Only the image file is sent — nothing else.</li>
+      </ul>
+
+      <h2 id="privacy">Privacy Policy</h2>
+      <p>We do not collect, store, or share any personal data. For SVG to PNG/JPG/WebP conversions, all processing happens locally in your browser — your files are never uploaded to any server. For PNG/JPG to SVG conversions, only the image file is sent to a third-party API for vectorization and is not stored after conversion.</p>
+
+      <h2 id="terms">Terms of Service</h2>
+      <p>Free SVG Converter is provided "as is" without warranties of any kind. We are not liable for any damages arising from the use of this tool. You may use this tool for lawful purposes only. We reserve the right to discontinue the service at any time.</p>
+
+      <h2>Contact</h2>
+      <p>For questions or feedback, reach out via our GitHub repository.</p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/about#privacy">Privacy</a>
+        <a href="/about#terms">Terms</a>
+      </div>
+      <p>© 2026 Free SVG Converter. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>
